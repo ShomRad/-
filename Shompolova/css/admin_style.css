@@ -1,0 +1,471 @@
+/* -------------------------------------------------
+   Сброс стилей и базовые настройки
+------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f8f8ff;
+    color: #333;
+}
+
+/* -------------------------------------------------
+   Sidebar - КОМПАКТНАЯ ВЕРСИЯ
+------------------------------------------------- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px; 
+    height: 100vh;
+    background: #eeedfa;
+    padding: 15px 0;
+    border-right: 1px solid #dad7f2;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок для справочников */
+.sidebar-heading {
+    font-size: 9px; 
+    font-weight: 600;
+    color: #7d7ba5;
+    padding: 10px 8px 4px; 
+    text-transform: uppercase;
+    margin-top: 8px;
+    background: rgba(224, 222, 249, 0.5);
+    border-radius: 4px;
+    margin: 6px 4px;
+    letter-spacing: 0.5px; 
+}
+
+.sidebar-heading:first-child {
+    margin-top: 0;
+}
+
+/* -------------------------------------------------
+   Навигационные ссылки
+------------------------------------------------- */
+.sidebar .nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar .nav-item {
+    margin-bottom: 2px; /* Уменьшили отступы между ссылками */
+}
+
+.sidebar .nav-link {
+    display: block;
+    padding: 10px 12px; /* Уменьшили отступы */
+    font-size: 14px; /* Уменьшили размер шрифта */
+    color: #4f4e68;
+    border-radius: 6px;
+    margin: 2px 5px; /* Уменьшили отступы */
+    transition: 0.15s;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.sidebar .nav-link:hover {
+    background: #e0def9;
+}
+
+.sidebar .nav-link.active {
+    background: #d6d3ff;
+    font-weight: 600;
+}
+
+/* -------------------------------------------------
+   Блок авторизации (компактный)
+------------------------------------------------- */
+.sidebar-footer {
+    position: sticky;
+    bottom: 0;
+    background: #eeedfa;
+    padding: 15px 10px; /* Уменьшили отступы */
+    border-top: 1px solid #dad7f2;
+    margin-top: auto;
+}
+
+.user-info {
+    text-align: center;
+    font-size: 12px; /* Уменьшили размер шрифта */
+    color: #4f4e68;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dad7f2;
+}
+
+.user-info strong {
+    color: #4f4e68;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+
+.user-info small {
+    color: #7d7ba5;
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Уменьшили расстояние между кнопками */
+}
+
+.auth-buttons a, 
+.auth-buttons button {
+    display: block;
+    width: 100%;
+    padding: 8px 0; /* Уменьшили высоту кнопок */
+    border-radius: 6px;
+    font-size: 12px; /* Уменьшили размер шрифта */
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.15s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Кнопка Войти / Регистрация */
+.auth-buttons .btn-login {
+    background-color: #b0c4ff;
+    color: #2c3e95;
+}
+
+.auth-buttons .btn-login:hover {
+    background-color: #99b3ff;
+}
+
+/* Кнопка Войти как гость */
+.auth-buttons .btn-guest {
+    background-color: #c6b5f1c7;
+    color: #5b4792;
+}
+
+.auth-buttons .btn-guest:hover {
+    background-color: #af9be6;
+}
+
+/* Кнопка Выйти */
+.auth-buttons .btn-logout {
+    background-color: #b0c4ff;
+    color: #2c3e95;
+}
+
+.auth-buttons .btn-logout:hover {
+    background-color: #b0b5ff;
+}
+
+/* Кнопка На главную (оформлена как кнопка "Выйти" - красный стиль) */
+.auth-buttons .btn-home {
+    background-color: #ffb0b0;
+    color: #952c2c;
+}
+
+.auth-buttons .btn-home:hover {
+    background-color: #ff9999;
+}
+
+/* -------------------------------------------------
+   Основной блок контента
+------------------------------------------------- */
+main {
+    margin-left: 220px; /* Уменьшили отступ */
+    padding: 25px; /* Уменьшили отступ */
+    min-height: 100vh;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 22px; /* Уменьшили размер шрифта */
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #4f4e68;
+}
+
+/* -------------------------------------------------
+   Кнопки навигации в основном контенте
+------------------------------------------------- */
+.content-nav-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.content-nav-buttons .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.content-nav-buttons .btn-primary {
+    background: #9add86b6;
+    color: #388628;
+}
+
+.content-nav-buttons .btn-primary:hover {
+    background: #80d27f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(154, 221, 134, 0.3);
+}
+
+.content-nav-buttons .btn-secondary {
+    background: #b0c4ff;
+    color: #2c3e95;
+}
+
+.content-nav-buttons .btn-secondary:hover {
+    background: #99b3ff;
+    transform: translateY(-2px);
+}
+
+/* -------------------------------------------------
+   Обёртка таблицы
+------------------------------------------------- */
+.table-container {
+    background: #ffffff;
+    padding: 20px; /* Уменьшили отступ */
+    border-radius: 10px;
+    border: 1px solid #e0e0f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+/* -------------------------------------------------
+   Таблица (компактная)
+------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px; /* Уменьшили размер шрифта */
+}
+
+table th {
+    padding: 12px 8px; /* Уменьшили отступы */
+    font-size: 13px; /* Уменьшили размер шрифта */
+    font-weight: 600;
+    color: #555;
+    border-bottom: 2px solid #ececf8;
+    text-align: center;
+    vertical-align: middle;
+    background: #ffffff;
+}
+
+table td {
+    padding: 10px 8px; /* Уменьшили отступы */
+    border-bottom: 1px solid #f0f0f8;
+    text-align: center;
+    vertical-align: middle;
+}
+
+table tr:hover {
+    background-color: #f9f9ff;
+}
+
+/* -------------------------------------------------
+   Кнопки действий (компактные)
+------------------------------------------------- */
+.btn-add {
+    background: #9add86b6;
+    color: #388628;
+    border: none;
+    padding: 8px 18px; /* Уменьшили отступы */
+    font-size: 14px; /* Уменьшили размер шрифта */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn-add:hover {
+    background: #80d27f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(154, 221, 134, 0.3);
+}
+
+.btn-edit {
+    background: #cfdcff;
+    color: #2c3e95;
+    border: none;
+    padding: 6px 12px; /* Уменьшили отступы */
+    font-size: 13px; /* Уменьшили размер шрифта */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+    margin: 0 3px; /* Уменьшили отступы */
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-edit:hover {
+    background: #b7c5ff;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #f1b0b0;
+    color: #8b1e1e;
+    border: none;
+    padding: 6px 12px; /* Уменьшили отступы */
+    font-size: 13px; /* Уменьшили размер шрифта */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+    margin: 0 3px; /* Уменьшили отступы */
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-delete:hover {
+    background: #e69999;
+    transform: translateY(-1px);
+}
+
+/* -------------------------------------------------
+   АДАПТИВНОСТЬ
+------------------------------------------------- */
+@media (max-width: 900px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        max-height: 60vh;
+        overflow-y: auto;
+        border-right: none;
+        border-bottom: 1px solid #dad7f2;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .table-container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 20px;
+    }
+
+    .content-nav-buttons {
+        flex-direction: column;
+    }
+
+    .content-nav-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-add {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        width: calc(50% - 10px);
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar {
+        padding: 10px 0;
+    }
+
+    .sidebar .nav-link {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .sidebar-footer {
+        padding: 10px 8px;
+    }
+
+    .auth-buttons a,
+    .auth-buttons button {
+        padding: 7px 0;
+        font-size: 11px;
+    }
+}
+
+/* -------------------------------------------------
+   Карточки статистики (компактные)
+------------------------------------------------- */
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e0e0f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    padding: 15px; /* Уменьшили отступ */
+    margin-bottom: 15px;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.stat-card .card-title {
+    font-size: 1.5rem; /* Уменьшили размер шрифта */
+    font-weight: 700;
+    color: #4f4e68;
+    margin-bottom: 8px;
+}
+
+.stat-card .card-text {
+    color: #7d7ba5;
+    font-size: 0.85rem; /* Уменьшили размер шрифта */
+}
+
+/* -------------------------------------------------
+   Центрирование заголовков
+------------------------------------------------- */
+h4 {
+    text-align: center;
+    margin: 0 0 10px 0;
+    color: #0000009a;
+    font-size: 18px; /* Уменьшили размер шрифта */
+    font-weight: 600;
+}
+
